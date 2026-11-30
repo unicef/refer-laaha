@@ -947,6 +947,7 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
+          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -976,6 +977,7 @@ display:
                   placeholder_text: ''
                   collapsible: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
       access:
         type: perm
         options:
@@ -1376,8 +1378,7 @@ display:
       exposed_block: false
       display_extenders:
         library_in_views_display_extender:
-          attach_library:
-            attach_library: unicef_iconpicker/unicef-icons
+          attach_library: unicef_iconpicker/unicef-icons
       path: manage-service
     cache_metadata:
       max-age: -1

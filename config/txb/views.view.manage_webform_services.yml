@@ -370,6 +370,7 @@ display:
             offset: false
             offset_label: Offset
           quantity: 5
+          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -400,16 +401,20 @@ display:
                   sort_options: true
                   rewrite:
                     filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
                   collapsible: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
               webform_submission_organisation_filter:
                 plugin_id: default
                 advanced:
                   sort_options: false
                   rewrite:
                     filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
                   collapsible: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
       access:
         type: none
         options: {  }
@@ -605,8 +610,7 @@ display:
           content: '<div class="service-count more-link">@total Services</div>'
       display_extenders:
         library_in_views_display_extender:
-          attach_library:
-            attach_library: 'erpw_webform/erpw_webform_js,erpw_custom/erpw_js,unicef_iconpicker/unicef-iconpicker,erpw_webform/erpw_webform_offline'
+          attach_library: 'erpw_webform/erpw_webform_js,erpw_custom/erpw_js,unicef_iconpicker/unicef-iconpicker,erpw_webform/erpw_webform_offline'
     cache_metadata:
       max-age: -1
       contexts:
@@ -647,8 +651,7 @@ display:
       display_description: ''
       display_extenders:
         library_in_views_display_extender:
-          attach_library:
-            attach_library: 'erpw_webform/erpw_webform_js,erpw_custom/erpw_js,unicef_iconpicker/unicef-iconpicker,erpw_webform/erpw_webform_offline'
+          attach_library: 'erpw_webform/erpw_webform_js,erpw_custom/erpw_js,unicef_iconpicker/unicef-iconpicker,erpw_webform/erpw_webform_offline'
     cache_metadata:
       max-age: -1
       contexts:
@@ -688,8 +691,7 @@ display:
       display_description: ''
       display_extenders:
         library_in_views_display_extender:
-          attach_library:
-            attach_library: 'erpw_webform/erpw_webform_js,erpw_custom/erpw_js,unicef_iconpicker/unicef-iconpicker,erpw_webform/erpw_webform_offline'
+          attach_library: 'erpw_webform/erpw_webform_js,erpw_custom/erpw_js,unicef_iconpicker/unicef-iconpicker,erpw_webform/erpw_webform_offline'
       path: share-services-feedback
     cache_metadata:
       max-age: -1
