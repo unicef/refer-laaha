@@ -99,15 +99,22 @@ class HelperService implements HelperServiceInterface {
 
   /**
    * Returns the notification deletion entity ids.
+   *
+   * @param int|null $limit
+   *   Maximum number of ids to return. NULL returns all of them.
    */
-  public function getNotificationDeletionIds() : array {
+  public function getNotificationDeletionIds(?int $limit = NULL) : array {
 
     $thirty_days_ago = $this->time->getRequestTime() - (30 * 24 * 60 * 60);
     // Fetch 30 days older notifications.
     $query = $this->entityTypeManager->getStorage('notification_processed_entity')->getQuery()
       ->condition('created', $thirty_days_ago, '<')
       ->condition('status', 1)
+      ->sort('id')
       ->accessCheck(FALSE);
+    if ($limit !== NULL) {
+      $query->range(0, $limit);
+    }
     $entity_ids = $query->execute();
     return $entity_ids ?? [];
   }

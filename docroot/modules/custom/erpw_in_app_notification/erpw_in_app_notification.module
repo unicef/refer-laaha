@@ -1821,11 +1821,16 @@ function erpw_in_app_notification__notification_deletion_process_cron_job() {
   $queue_factory = \Drupal::service('queue');
   /** @var QueueInterface $queue */
   $queue = $queue_factory->get('notification_deletion_process_queue_worker');
-  $ids = \Drupal::service('erpw_in_app_notification.default')->getNotificationDeletionIds();
-  if (!empty($ids)) {
-    foreach ($ids as $id) {
-      $queue->createItem($id);
-    }
+  // Do not enqueue again while earlier items are still waiting. Items are only
+  // removed from the source once processed, so re-enqueueing the same ids on
+  // every run grows the queue table without bound.
+  if ($queue->numberOfItems() > 0) {
+    return;
+  }
+  // Cap the batch size; remaining ids are picked up on later runs.
+  $ids = \Drupal::service('erpw_in_app_notification.default')->getNotificationDeletionIds(5000);
+  foreach ($ids as $id) {
+    $queue->createItem($id);
   }
 }
 
