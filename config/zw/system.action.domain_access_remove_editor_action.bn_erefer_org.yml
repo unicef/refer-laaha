@@ -6,10 +6,9 @@ dependencies:
     - domain.record.bn_erefer_org
   module:
     - domain_access
-id: domain_access_remove_editor_action_bn_erefer_org
+id: domain_access_remove_editor_action.bn_erefer_org
 label: 'Remove editors from the Bangladesh eRPW domain'
 type: user
 plugin: domain_access_remove_editor_action
 configuration:
-  domain_id:
-    - bn_erefer_org
+  domain_id: bn_erefer_org

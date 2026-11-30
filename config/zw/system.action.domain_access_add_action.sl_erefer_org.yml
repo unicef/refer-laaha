@@ -6,10 +6,9 @@ dependencies:
     - domain.record.sl_erefer_org
   module:
     - domain_access
-id: domain_access_add_action_sl_erefer_org
+id: domain_access_add_action.sl_erefer_org
 label: 'Add selected content to the Sierra Leone (sl) domain'
 type: node
 plugin: domain_access_add_action
 configuration:
-  domain_id:
-    - sl_erefer_org
+  domain_id: sl_erefer_org

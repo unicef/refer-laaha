@@ -6,10 +6,9 @@ dependencies:
     - domain.record.txb_erefer_org
   module:
     - domain_access
-id: domain_access_remove_editor_action_txb_erefer_org
+id: domain_access_remove_editor_action.txb_erefer_org
 label: 'Remove editors from the Turkey cross-border domain'
 type: user
 plugin: domain_access_remove_editor_action
 configuration:
-  domain_id:
-    - txb_erefer_org
+  domain_id: txb_erefer_org

@@ -6,10 +6,9 @@ dependencies:
     - domain.record.zm_erefer_org
   module:
     - domain_access
-id: domain_access_remove_editor_action_zm_erefer_org
+id: domain_access_remove_editor_action.zm_erefer_org
 label: 'Remove editors from the Zimbabwe eRPW domain'
 type: user
 plugin: domain_access_remove_editor_action
 configuration:
-  domain_id:
-    - zm_erefer_org
+  domain_id: zm_erefer_org

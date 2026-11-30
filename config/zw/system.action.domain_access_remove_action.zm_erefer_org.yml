@@ -6,10 +6,9 @@ dependencies:
     - domain.record.zm_erefer_org
   module:
     - domain_access
-id: domain_access_remove_action_zm_erefer_org
+id: domain_access_remove_action.zm_erefer_org
 label: 'Remove selected content from the Zimbabwe eRPW domain'
 type: node
 plugin: domain_access_remove_action
 configuration:
-  domain_id:
-    - zm_erefer_org
+  domain_id: zm_erefer_org
