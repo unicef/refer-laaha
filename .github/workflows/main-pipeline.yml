@@ -67,6 +67,8 @@ jobs:
           find . -mindepth 2 -name '.git' -type d -prune -exec rm -rf {} +
           rm -rf .git
           printf 'node_modules/\n*.log\n' > .gitignore
+          # Marker so the post-push step can tell when Acquia has finished deploying this exact build.
+          echo "${GITHUB_SHA}" > deploy-sha.txt
 
       - name: Commit build artifact
         run: |
@@ -89,6 +91,24 @@ jobs:
           sudo mv /tmp/acli.phar /usr/local/bin/acli
           acli auth:login --key="${{ secrets.API_KEY }}" --secret="${{ secrets.API_SECRET }}"
 
+      - name: Wait for Acquia code deploy on Stage
+        env:
+          ACQUIA_ENV: 325121-249931c2-c947-4980-b6e4-953c4206177c
+        run: |
+          # A git push to Acquia deploys asynchronously and creates no task to poll, so
+          # wait until the deployed docroot's deploy-sha.txt matches the commit we built.
+          for i in $(seq 1 60); do
+            DEPLOYED=$(acli ssh "$ACQUIA_ENV" -- 'cat /var/www/html/$AH_SITE_NAME/deploy-sha.txt 2>/dev/null' 2>/dev/null || true)
+            if echo "$DEPLOYED" | grep -q "${GITHUB_SHA}"; then
+              echo "Acquia deployed ${GITHUB_SHA} (check $i)."
+              exit 0
+            fi
+            echo "Waiting for Acquia code deploy (check $i/60)..."
+            sleep 10
+          done
+          echo "::error::Timed out waiting for Acquia to deploy ${GITHUB_SHA}."
+          exit 1
+
       - name: Run post-deploy Drush commands on Stage
         env:
           # "vss2.test" alias is ambiguous for this Cloud Platform account (another
@@ -96,10 +116,18 @@ jobs:
           # unambiguous UUID instead (application refer / devcloud:vss2).
           ACQUIA_ENV: 325121-249931c2-c947-4980-b6e4-953c4206177c
         run: |
+          retry() {
+            for attempt in 1 2 3; do
+              "$@" && return 0
+              echo "Attempt $attempt/3 failed: $*"
+              [ "$attempt" -lt 3 ] && sleep $((attempt * 15))
+            done
+            return 1
+          }
           for SITE_URI in bn-stage.erefer.org zw-stage.erefer.org sl-stage.erefer.org txb-stage.erefer.org; do
-            acli ssh "$ACQUIA_ENV" -- "drush updb -y --uri=$SITE_URI"
-            acli ssh "$ACQUIA_ENV" -- "drush cim -y --uri=$SITE_URI"
-            acli ssh "$ACQUIA_ENV" -- "drush cr -y --uri=$SITE_URI"
+            retry acli ssh "$ACQUIA_ENV" -- "drush updb -y --uri=$SITE_URI"
+            retry acli ssh "$ACQUIA_ENV" -- "drush cim -y --uri=$SITE_URI"
+            retry acli ssh "$ACQUIA_ENV" -- "drush cr -y --uri=$SITE_URI"
           done
 
   create-release-tag:
