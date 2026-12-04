@@ -90,6 +90,7 @@ settings:
       properties:
         reversed: true
         startIndex: true
+        styles: true
       multiBlock: true
     ckeditor5_sourceEditing:
       allowed_tags: {  }
@@ -97,7 +98,7 @@ image_upload:
   status: true
   scheme: public
   directory: inline-images
-  max_size: null
+  max_size: ''
   max_dimensions:
-    width: null
-    height: null
+    width: 0
+    height: 0

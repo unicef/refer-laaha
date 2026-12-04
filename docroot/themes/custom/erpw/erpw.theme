@@ -264,8 +264,11 @@ function erpw_preprocess_views_view(&$variables) {
  */
 function erpw_preprocess_user(&$variables) {
   $variables['mail'] = $variables['user']->getEmail();
-  $form_user_id = \Drupal::request()->attributes->get('user')->id();
-  $form_user = User::load($form_user_id);
+  // The route may not carry a user (e.g. a user rendered inside a node page),
+  // so fall back to the user being preprocessed.
+  $route_user = \Drupal::request()->attributes->get('user');
+  $form_user = $route_user instanceof User ? $route_user : User::load($variables['user']->id());
+  $form_user_id = $form_user->id();
   $location = \Drupal::service('erpw_location.location_services')->getUserLocation($form_user);
   $variables['location'] = $location;
   $current_user_id = \Drupal::currentUser()->id();

@@ -13,3 +13,58 @@
 function erpw_custom_update_9001() {
   module_set_weight('erpw_custom', 999);
 }
+
+/**
+ * Flatten legacy views_attach_library display extender settings.
+ *
+ * Older sites stored the option as attach_library.attach_library. The
+ * better_exposed_filters post-update (and the current config schema) expect a
+ * flat attach_library value, so updb aborts unless this runs first.
+ */
+function erpw_custom_update_9002() {
+  $config_factory = \Drupal::configFactory();
+  foreach ($config_factory->listAll('views.view.') as $name) {
+    $config = $config_factory->getEditable($name);
+    $displays = $config->get('display');
+    $changed = FALSE;
+    foreach ($displays as $id => $display) {
+      $value = $display['display_options']['display_extenders']['library_in_views_display_extender']['attach_library'] ?? NULL;
+      if (is_array($value) && array_key_exists('attach_library', $value)) {
+        $displays[$id]['display_options']['display_extenders']['library_in_views_display_extender']['attach_library'] = $value['attach_library'];
+        $changed = TRUE;
+      }
+    }
+    if ($changed) {
+      $config->set('display', $displays)->save(TRUE);
+    }
+  }
+}
+
+/**
+ * Give user 1 a valid (country level) location.
+ *
+ * The user edit form resolves the user's location to a country location
+ * entity, and fails when user 1 points at a term that is not a country.
+ */
+function erpw_custom_update_9003() {
+  $user = \Drupal\user\Entity\User::load(1);
+  if (!$user || !$user->hasField('field_location')) {
+    return;
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage('location');
+  $countries = $storage->loadByProperties(['type' => 'country', 'status' => 1]);
+  if (!$countries) {
+    return;
+  }
+  ksort($countries);
+  $valid = [];
+  foreach ($countries as $country) {
+    $valid[] = $country->get('field_location_taxonomy_term')->target_id;
+  }
+  $current = $user->get('field_location')->target_id;
+  if ($current && in_array($current, $valid)) {
+    return;
+  }
+  $user->set('field_location', [['target_id' => reset($valid)]]);
+  $user->save();
+}

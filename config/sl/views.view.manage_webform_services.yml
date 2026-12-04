@@ -3,13 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - user.role.administrator
     - user.role.authenticated
-    - user.role.country_admin
-    - user.role.interagency_gbv_coordinator
-    - user.role.service_provider_focal_point
-    - user.role.service_provider_staff
-    - user.role.super_admin
   module:
     - better_exposed_filters
     - erpw_ussd_api
@@ -371,7 +365,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 5
-          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -387,8 +380,11 @@ display:
           bef:
             general:
               autosubmit: true
+              auto_submit_sort_only: false
+              autosubmit_breakpoint: ''
               autosubmit_exclude_textfield: true
               autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: true
               input_required: false
               allow_secondary: false
@@ -400,22 +396,34 @@ display:
                 plugin_id: default
                 advanced:
                   sort_options: true
+                  sort_options_method: alphabetical_asc
+                  sort_options_natural: true
                   rewrite:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  no_reset: false
+                  hide_label: false
+                  field_classes: ''
               webform_submission_organisation_filter:
                 plugin_id: default
                 advanced:
                   sort_options: false
+                  sort_options_method: alphabetical_asc
+                  sort_options_natural: true
                   rewrite:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  no_reset: false
+                  hide_label: false
+                  field_classes: ''
       access:
         type: none
         options: {  }
@@ -465,13 +473,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              service_provider_staff: '0'
-              service_provider_focal_point: '0'
-              interagency_gbv_coordinator: '0'
-              country_admin: '0'
-              super_admin: '0'
-              administrator: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -512,13 +513,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              service_provider_staff: '0'
-              service_provider_focal_point: '0'
-              interagency_gbv_coordinator: '0'
-              country_admin: '0'
-              super_admin: '0'
-              administrator: '0'
             reduce: 0
           is_grouped: false
           group_info:
@@ -765,16 +759,8 @@ display:
         options:
           offset: 0
       access:
-        type: role
-        options:
-          role:
-            authenticated: authenticated
-            service_provider_staff: service_provider_staff
-            service_provider_focal_point: service_provider_focal_point
-            interagency_gbv_coordinator: interagency_gbv_coordinator
-            country_admin: country_admin
-            super_admin: super_admin
-            administrator: administrator
+        type: none
+        options: {  }
       filters: {  }
       filter_groups:
         operator: AND
@@ -813,15 +799,13 @@ display:
       display_extenders:
         library_in_views_display_extender: {  }
       path: manage-services/export
-      auth:
-        - cookie
+      auth: {  }
     cache_metadata:
       max-age: -1
       contexts:
         - 'languages:language_interface'
         - request_format
         - user
-        - user.roles
       tags: {  }
   rest_export_2:
     id: rest_export_2
@@ -928,8 +912,7 @@ display:
       display_extenders:
         library_in_views_display_extender: {  }
       path: api/ussd-services/export
-      auth:
-        - jwt_auth
+      auth: {  }
     cache_metadata:
       max-age: -1
       contexts:
