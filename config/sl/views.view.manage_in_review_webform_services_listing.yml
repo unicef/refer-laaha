@@ -370,7 +370,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 5
-          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -386,8 +385,11 @@ display:
           bef:
             general:
               autosubmit: true
+              auto_submit_sort_only: false
+              autosubmit_breakpoint: ''
               autosubmit_exclude_textfield: true
               autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: true
               input_required: false
               allow_secondary: false
@@ -399,12 +401,18 @@ display:
                 plugin_id: default
                 advanced:
                   sort_options: true
+                  sort_options_method: alphabetical_asc
+                  sort_options_natural: true
                   rewrite:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  no_reset: false
+                  hide_label: false
+                  field_classes: ''
       access:
         type: role
         options:
@@ -478,13 +486,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              service_provider_staff: '0'
-              service_provider_focal_point: '0'
-              interagency_gbv_coordinator: '0'
-              country_admin: '0'
-              super_admin: '0'
-              administrator: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -649,8 +650,7 @@ display:
       display_extenders:
         library_in_views_display_extender: {  }
       path: manage-draft-services/export
-      auth:
-        - cookie
+      auth: {  }
     cache_metadata:
       max-age: -1
       contexts:

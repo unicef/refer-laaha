@@ -1,0 +1,11 @@
+--- a/domain_lang.info.yml
++++ b/domain_lang.info.yml
+@@ -2,7 +2,7 @@
+ description: 'Adds language detection and selection functionality per domain basis.'
+ type: module
+ package: Domain
+-core_version_requirement: ^9 || ^10
++core_version_requirement: ^9 || ^10 || ^11
+ 
+ dependencies:
+   - drupal:language

@@ -315,13 +315,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              service_provider_staff: '0'
-              service_provider_focal_point: '0'
-              interagency_gbv_coordinator: '0'
-              country_admin: '0'
-              super_admin: '0'
-              administrator: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -456,7 +449,6 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
-        - user
         - 'user.node_grants:view'
       tags:
         - 'config:field.storage.node.field_location'
@@ -476,7 +468,6 @@ display:
       max-age: -1
       contexts:
         - 'languages:language_interface'
-        - user
         - 'user.node_grants:view'
       tags:
         - 'config:field.storage.node.field_location'

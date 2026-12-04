@@ -653,8 +653,8 @@ display:
           empty_zero: false
           hide_alter_empty: true
           text: Translate
-          output_url_as_text: 0
-          absolute: 0
+          output_url_as_text: false
+          absolute: false
         field_service_type:
           id: field_service_type
           table: node__field_service_type
@@ -730,7 +730,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: " <a href=\"{{ path('entity.node.canonical', {'node': nid }, {'query': {'referer': 'rpw'}}) }}\"> {{ field_select_organisation }} - {{ field_service_type }}</a>"
+            text: " <a href=\"{{ path('entity.node.canonical', {'node': nid|striptags|trim }, {'query': {'referer': 'rpw'}}) }}\"> {{ field_select_organisation }} - {{ field_service_type }}</a>"
             make_link: false
             path: ''
             absolute: false
@@ -891,7 +891,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<div class=\"service-mode mode-icon service-list-icons\"><span>{{ 'Service Mode'|t }}: </span>{{ field_mode }} </div>\r\n<div class=\"more-details-text\"><a href=\"{{ path('entity.node.canonical', {'node': nid }, {'query': {'referer': 'rpw'}}) }}\">{{ 'More Details'|t }}</a></div>"
+            text: "<div class=\"service-mode mode-icon service-list-icons\"><span>{{ 'Service Mode'|t }}: </span>{{ field_mode }} </div>\r\n<div class=\"more-details-text\"><a href=\"{{ path('entity.node.canonical', {'node': nid|striptags|trim }, {'query': {'referer': 'rpw'}}) }}\">{{ 'More Details'|t }}</a></div>"
             make_link: false
             path: ''
             absolute: false
@@ -1010,8 +1010,11 @@ display:
           bef:
             general:
               autosubmit: true
+              auto_submit_sort_only: false
+              autosubmit_breakpoint: ''
               autosubmit_exclude_textfield: false
               autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: true
               input_required: false
               allow_secondary: false
@@ -1021,10 +1024,16 @@ display:
               field_service_type_target_id:
                 plugin_id: default
                 advanced:
+                  sort_options_method: alphabetical_asc
+                  sort_options_natural: true
                   placeholder_text: ''
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  no_reset: false
+                  hide_label: false
+                  field_classes: ''
       access:
         type: perm
         options:
@@ -1335,7 +1344,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags:
@@ -1364,7 +1372,6 @@ display:
       contexts:
         - 'languages:language_interface'
         - url
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags:

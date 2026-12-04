@@ -1,10 +1,11 @@
 _core:
   default_config_hash: UVH1aJ4b44UM-VdPVN7hNNuuVqfReJxwfVeDQH1Hvsk
+mode: simple
 ignored_config_entities:
+  - key.key.ussd_user
   - pwa.config
+  - smtp.settings
   - 'webform.webform.*'
+  - ~webform.settings
   - ~webform.webform.template_erpw_workflow
   - ~webform.webform.template_service_rating
-  - ~webform.settings
-  - smtp.settings
-  - key.key.ussd_user
