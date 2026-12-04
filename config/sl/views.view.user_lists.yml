@@ -541,7 +541,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 5
-          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -557,8 +556,11 @@ display:
           bef:
             general:
               autosubmit: true
+              auto_submit_sort_only: false
+              autosubmit_breakpoint: ''
               autosubmit_exclude_textfield: false
               autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: true
               input_required: false
               allow_secondary: false
@@ -569,22 +571,34 @@ display:
                 plugin_id: default
                 advanced:
                   sort_options: false
+                  sort_options_method: alphabetical_asc
+                  sort_options_natural: true
                   rewrite:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  no_reset: false
+                  hide_label: false
+                  field_classes: ''
               roles_target_id:
                 plugin_id: default
                 advanced:
                   sort_options: false
+                  sort_options_method: alphabetical_asc
+                  sort_options_natural: true
                   rewrite:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  no_reset: false
+                  hide_label: false
+                  field_classes: ''
       access:
         type: role
         options:
@@ -714,13 +728,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              administrator: '0'
-              super_admin: '0'
-              country_admin: '0'
-              interagency_gbv_coordinator: '0'
-              anonymous: '0'
-              service_provider_focal_point: '0'
-              service_provider_staff: '0'
             reduce: 0
           is_grouped: false
           group_info:
@@ -769,13 +776,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              administrator: '0'
-              super_admin: '0'
-              country_admin: '0'
-              interagency_gbv_coordinator: '0'
-              anonymous: '0'
-              service_provider_focal_point: '0'
-              service_provider_staff: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -914,7 +914,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - url.site
         - 'user.node_grants:view'
         - user.roles
       tags:
@@ -1630,13 +1629,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              administrator: '0'
-              super_admin: '0'
-              country_admin: '0'
-              interagency_gbv_coordinator: '0'
-              anonymous: '0'
-              service_provider_focal_point: '0'
-              service_provider_staff: '0'
             reduce: 0
           is_grouped: false
           group_info:
@@ -1689,13 +1681,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              service_provider_staff: '0'
-              service_provider_focal_point: '0'
-              interagency_gbv_coordinator: '0'
-              country_admin: '0'
-              super_admin: '0'
-              administrator: '0'
             reduce: true
           is_grouped: false
           group_info:
@@ -1895,7 +1880,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - url.site
         - user
         - 'user.node_grants:view'
         - user.roles
@@ -2609,13 +2593,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              administrator: '0'
-              super_admin: '0'
-              country_admin: '0'
-              interagency_gbv_coordinator: '0'
-              anonymous: '0'
-              service_provider_focal_point: '0'
-              service_provider_staff: '0'
             reduce: 0
           is_grouped: false
           group_info:
@@ -2668,13 +2645,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              service_provider_staff: '0'
-              service_provider_focal_point: '0'
-              interagency_gbv_coordinator: '0'
-              country_admin: '0'
-              super_admin: '0'
-              administrator: '0'
             reduce: true
           is_grouped: false
           group_info:
@@ -2893,7 +2863,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - url.site
         - 'user.node_grants:view'
         - user.roles
       tags:
@@ -3596,13 +3565,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              administrator: '0'
-              super_admin: '0'
-              country_admin: '0'
-              interagency_gbv_coordinator: '0'
-              anonymous: '0'
-              service_provider_focal_point: '0'
-              service_provider_staff: '0'
             reduce: 0
           is_grouped: false
           group_info:
@@ -3655,13 +3617,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              service_provider_staff: '0'
-              service_provider_focal_point: '0'
-              interagency_gbv_coordinator: '0'
-              country_admin: '0'
-              super_admin: '0'
-              administrator: '0'
             reduce: true
           is_grouped: false
           group_info:
@@ -3879,7 +3834,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - url.site
         - 'user.node_grants:view'
         - user.roles
       tags:

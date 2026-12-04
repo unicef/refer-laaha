@@ -1,0 +1,22 @@
+uuid: ccb9dbfe-b988-4db7-9b7e-2133db45bdd2
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.wsa
+id: node.wsa.promote
+field_name: promote
+entity_type: node
+bundle: wsa
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

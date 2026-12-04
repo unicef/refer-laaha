@@ -1,0 +1,51 @@
+node_title_validation_config:
+  unique: null
+  content_types:
+    article:
+      comma: false
+      exclude: ''
+      min: 1
+      max: 255
+      min-wc: 1
+      max-wc: 25
+      unique: false
+    organisation:
+      comma: false
+      exclude: ''
+      min: 1
+      max: 144
+      min-wc: 1
+      max-wc: 25
+      unique: true
+    page:
+      comma: false
+      exclude: ''
+      min: 1
+      max: 255
+      min-wc: 1
+      max-wc: 25
+      unique: false
+    referral_path_way:
+      comma: false
+      exclude: ''
+      min: 1
+      max: 255
+      min-wc: 1
+      max-wc: 25
+      unique: false
+    service_provider:
+      comma: false
+      exclude: ''
+      min: 1
+      max: 255
+      min-wc: 1
+      max-wc: 25
+      unique: false
+    service_type:
+      comma: false
+      exclude: ''
+      min: 1
+      max: 255
+      min-wc: 1
+      max-wc: 25
+      unique: true
