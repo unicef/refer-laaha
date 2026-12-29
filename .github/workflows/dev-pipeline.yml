@@ -76,6 +76,8 @@ jobs:
           git config user.name "GitHub Actions Bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
+          # docroot/.gitignore excludes this Composer-generated file, but index.php requires it.
+          git add -f docroot/autoload_runtime.php
           git commit -m "Deploy: develop (${GITHUB_SHA:0:7})" -m "Deployed from: ${{ github.repository }}@${{ github.sha }}" || echo "No changes to commit"
 
       - name: Push build artifact to Acquia Dev environment
@@ -129,3 +131,31 @@ jobs:
             retry acli ssh "$ACQUIA_ENV" -- "drush cim -y --uri=$SITE_URI"
             retry acli ssh "$ACQUIA_ENV" -- "drush cr -y --uri=$SITE_URI"
           done
+
+      - name: Check that Dev sites load
+        run: |
+          # Drush does not go through docroot/index.php, so request a real page from each
+          # site. The query string avoids a cached response from before the deploy.
+          check_site() {
+            for attempt in 1 2 3; do
+              [ "$attempt" -gt 1 ] && sleep 10
+              STATUS=$(curl -sL -m 60 -o /dev/null -w '%{http_code}' "https://$1/en/?deploy-check=${GITHUB_SHA}-$attempt" || true)
+              case "$STATUS" in 000|5*) ;; *) break ;; esac
+            done
+            echo "$1: HTTP $STATUS"
+            # 503 is what Drupal returns in maintenance mode, so it only warns.
+            case "$STATUS" in
+              503) echo "::warning::$1 returned HTTP 503 (maintenance mode?)" ;;
+              000|5*) echo "::error::$1 returned HTTP $STATUS"; return 1 ;;
+            esac
+          }
+          PIDS=""
+          for SITE_URI in bn-dev.erefer.org zw-dev.erefer.org sl-dev.erefer.org txb-dev.erefer.org; do
+            check_site "$SITE_URI" &
+            PIDS="$PIDS $!"
+          done
+          FAILED=0
+          for PID in $PIDS; do
+            wait "$PID" || FAILED=1
+          done
+          exit $FAILED
