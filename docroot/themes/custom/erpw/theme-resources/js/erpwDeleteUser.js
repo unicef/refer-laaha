@@ -17,7 +17,7 @@
             if (response.status === "success") {
               const successDialogOptions = {
                 title: Drupal.t("Deleted successfully"),
-                dialogClass: "delete-user-popup",
+                classes: { "ui-dialog": "delete-user-popup" },
                 buttons: {
                   "Back to users list": function () {
                     $(this).dialog("close");
@@ -31,7 +31,7 @@
             } else {
               const successDialogOptions = {
                 title: Drupal.t("Access Denied!"),
-                dialogClass: "delete-user-popup",
+                classes: { "ui-dialog": "delete-user-popup" },
                 buttons: {
                   "Back to users list": function () {
                     $(this).dialog("close");
@@ -54,7 +54,7 @@
           const userId = $(this).data("user-id");
           const dialogOptions = {
             title: Drupal.t("Are you sure you want to delete the user?"),
-            dialogClass: "delete-user-popup",
+            classes: { "ui-dialog": "delete-user-popup" },
             buttons: {
               Proceed() {
                 $(this).dialog("close");
