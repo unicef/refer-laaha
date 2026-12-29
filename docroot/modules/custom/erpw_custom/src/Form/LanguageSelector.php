@@ -200,7 +200,7 @@ class LanguageSelector extends FormBase {
     if (!empty($value)) {
       $domain = $this->entityManager->getStorage('domain')->load($form_state->getValue('country'));
       $domain_lang = $form_state->getValue('language_selector');
-      $domain_path = $domain->get('path');
+      $domain_path = $domain->getPath();
       $redirect_url = Url::fromUri($domain_path . $domain_lang);
 
       // Get full domain for setting Location cookie.
