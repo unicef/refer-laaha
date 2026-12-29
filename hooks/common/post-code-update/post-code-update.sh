@@ -27,9 +27,9 @@ repo_root="/var/www/html/$site.$target_env"
 export PATH=$repo_root/vendor/bin:$PATH
 cd $repo_root
 
-drush cr
-drush updb -y
-drush cim -y
-drush cr
+# Database updates, config import and cache rebuilds for the bn, zw, sl and txb
+# sites are run by the GitHub Actions deploy workflows once the code is live.
+# Do not run bare drush commands here: without --uri they target the default
+# site, which those workflows do not update.
 
 set +v
