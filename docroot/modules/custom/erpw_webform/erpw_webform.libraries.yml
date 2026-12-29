@@ -1,3 +1,10 @@
+# Shared so it always loads before every script that uses it.
+localforage:
+  version: 1.9.0
+  js:
+    //cdnjs.cloudflare.com/ajax/libs/localforage/1.9.0/localforage.min.js:
+      { type: external, minified: true }
+
 erpw_webform_js:
   version: 1.0
   css:
@@ -10,6 +17,7 @@ erpw_webform_js:
   dependencies:
     - core/jquery
     - core/drupalSettings
+    - core/drupal.dialog
 
 erpw_webform_template:
   version: 1.0
@@ -47,11 +55,10 @@ erpw_webform_offline:
     theme:
       css/common.css: {}
   js:
-    //cdnjs.cloudflare.com/ajax/libs/localforage/1.9.0/localforage.min.js:
-      { type: external, minified: true }
     js/erpwOfflineServices.js: {}
     js/erpwOfflineServiceView.js: {}
   dependencies:
+    - erpw_webform/localforage
     - core/jquery
     - core/drupalSettings
 
@@ -61,10 +68,9 @@ erpw_webform_offline_global:
     theme:
       css/common.css: {}
   js:
-    //cdnjs.cloudflare.com/ajax/libs/localforage/1.9.0/localforage.min.js:
-      { type: external, minified: true }
     js/erpwOfflineServicesGlobal.js: {}
   dependencies:
+    - erpw_webform/localforage
     - core/jquery
     - core/drupalSettings
 
@@ -74,10 +80,9 @@ erpw_webform_offline_listing:
     theme:
       css/common.css: {}
   js:
-    //cdnjs.cloudflare.com/ajax/libs/localforage/1.9.0/localforage.min.js:
-      { type: external, minified: true }
     js/erpwOfflineServiceChangesListing.js: {}
   dependencies:
+    - erpw_webform/localforage
     - core/jquery
     - core/drupalSettings
 
@@ -87,10 +92,9 @@ erpw_webform_offline_edit_form:
     theme:
       css/common.css: {}
   js:
-    //cdnjs.cloudflare.com/ajax/libs/localforage/1.9.0/localforage.min.js:
-      { type: external, minified: true }
     js/erpwOfflineServiceFormEdit.js: {}
   dependencies:
+    - erpw_webform/localforage
     - core/jquery
     - core/drupalSettings
 
@@ -100,10 +104,9 @@ erpw_webform_offline_add_form:
     theme:
       css/common.css: {}
   js:
-    //cdnjs.cloudflare.com/ajax/libs/localforage/1.9.0/localforage.min.js:
-      { type: external, minified: true }
     js/erpwOfflineServiceFormAdd.js: {}
   dependencies:
+    - erpw_webform/localforage
     - core/jquery
     - core/drupalSettings
 
@@ -113,10 +116,9 @@ erpw_webform_offline_add:
     theme:
       css/common.css: {}
   js:
-    //cdnjs.cloudflare.com/ajax/libs/localforage/1.9.0/localforage.min.js:
-      { type: external, minified: true }
     js/erpwOfflineServiceAdd.js: {}
   dependencies:
+    - erpw_webform/localforage
     - core/jquery
     - core/drupalSettings
     - core/drupal.ajax

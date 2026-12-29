@@ -12,8 +12,10 @@
   Drupal.behaviors.erpwWebformWorkflowTransitions = {
     attach(context, settings) {
       // Find all radio buttons in the workflow transition element and replace with new cta
+      // Match on the class, not the element id: the id suffix changes with the
+      // number of transition fields webform_workflows_element renders.
       const $transitions = $(
-        "#edit-erpw-workflow-transition--2 input[type=radio]",
+        ".workflow-transition input[type=radio]",
         context,
       );
       const $transtionsContainer = $("#edit-actions", context);
@@ -36,7 +38,7 @@
                 title: Drupal.t(
                   "Are you sure you want to delete this service?",
                 ),
-                dialogClass: "delete-service-popup",
+                classes: { "ui-dialog": "delete-service-popup" },
                 buttons: {
                   Delete() {
                     $(this).dialog("close");

@@ -612,7 +612,7 @@
           ),
           modal: true,
           width: "auto !important",
-          dialogClass: "offline-add-form-dialog-box",
+          classes: { "ui-dialog": "offline-add-form-dialog-box" },
           buttons: {
             Submit: {
               text: Drupal.t("Submit"),

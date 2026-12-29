@@ -12,6 +12,8 @@ global:
     theme-resources/js/download: {}
   dependencies:
     - core/drupal
+    # Border reset for .fieldgroup; no longer part of system/base in Drupal 11.4.
+    - core/drupal.fieldgroup
     - core/jquery
     - core/once
 
